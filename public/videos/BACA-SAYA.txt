@@ -1,0 +1,5 @@
+TARUH VIDEO DI SINI dengan nama persis:
+  02-jalan.mp4          (jalan 1, rencana ±36 detik)
+  03-jalan.mp4          (jalan 2, rencana ±15 detik)
+  04-ruang-wayang.mp4   (masuk ruang wayang, ±8 detik)
+Format: MP4 H.264, 720x1280 (9:16), tanpa audio. Detail di README.md.

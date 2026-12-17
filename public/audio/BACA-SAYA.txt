@@ -1,0 +1,10 @@
+Musik latar dan efek suara. Pengaturannya (volume, potongan bunyi) di src/lib/audio.ts.
+
+bacgroundMusic.mp3      musik latar, satu lagu untuk menu dan permainan (diulang terus)
+sfxDialogueBlip.mp3     suara wayang saat bicara (satu bunyi dipotong dari file; nadanya per tokoh di src/data/wayang.ts, blipPitch)
+sfxTransitionWhop.mp3   foto etalase muncul
+sfxTransitionWush.mp3   etalase berubah jadi wayang
+sfxCorrectAnswer.mp3    jawaban kuis benar
+sfxWrongAnswer.mp3      jawaban kuis salah
+
+Ganti file = timpa dengan nama yang sama.

@@ -1,0 +1,10 @@
+GALERI ASET (menu Daftar Pustaka > tab Aset)
+
+Setiap folder di sini = satu kategori di galeri. Taruh gambar (png, jpg, webp, svg, gif) di dalamnya,
+lalu gambar itu otomatis tampil di game. Tidak perlu mengubah kode.
+
+- Nama folder = nama kategori. Angka di depan hanya untuk urutan: "01-nara" tampil sebagai "Nara".
+- Nama file = judul gambar: "nara-sketsa-awal.png" tampil sebagai "Nara sketsa awal".
+  Angka di depan nama file juga hanya untuk urutan.
+- Boleh membuat folder kategori baru, mis. "06-sketsa".
+- File di sini hanya untuk dipamerkan. Aset yang dipakai game tetap di public/.

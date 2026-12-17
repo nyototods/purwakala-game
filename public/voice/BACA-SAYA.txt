@@ -1,0 +1,13 @@
+Taruh file voice over Nara (mp3) di folder ini. Wayang tidak memakai voice over (bunyi blip).
+Tanggapan kuis sama untuk semua wayang: kuis-benar.mp3, kuis-salah.mp3, kuis-gagal.mp3.
+Musik dan efek suara ada di public/audio/.
+
+Nama file sudah dipasang otomatis di data dialog. Daftar lengkap nama file + teksnya:
+  docs/naskah-voice-over.md   (enak dibaca)
+  docs/naskah-voice-over.csv  (untuk ditempel ke layanan TTS secara massal)
+
+Setelah mengubah dialog di src/data/, jalankan:  npm run naskah
+(nomor file bisa bergeser kalau baris disisipi atau dihapus)
+
+File yang belum ada dilewati tanpa error; teks tetap maju dengan tempo baca biasa.
+Baris tertentu bisa diberi nama file sendiri: nara('teks', 'happy', '/voice/nama-khusus.mp3').

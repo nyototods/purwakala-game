@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F6EAD7;
+  --color-brown: #584636;
+  --color-ink: #3B2119;
+  --color-navy: #243B53;
+  --color-navy-deep: #16263a;
+  --color-terracotta: #C76B4F;
+  --color-mustard: #C99A3B;
+  --color-gold: #EFC173;
+  --font-display: "Baloo 2", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Nunito", ui-rounded, system-ui, sans-serif;
+}
+
+html, body, #root { height: 100%; margin: 0; }
+body { background: #120c0a; font-family: var(--font-sans); overscroll-behavior: none; }
+
+/* ---------- Frame dari Figma (9-slice) ----------
+   Angka slice = piksel pada file asli di public/ui/. Skala mengikuti lebar panggung (cqw). */
+.frame-box {
+  border: 0 solid transparent;
+  border-image: url(/ui/textBox.webp) 120 190 135 620 fill /
+    calc(120 * 0.0775cqw) calc(190 * 0.0775cqw) calc(135 * 0.0775cqw) calc(620 * 0.0775cqw) stretch;
+}
+/* textBoxWide.webp = textBox.webp dengan tab nama 100px lebih panjang (untuk nama panjang, mis. Wisanggeni) */
+.frame-box-wide {
+  border: 0 solid transparent;
+  border-image: url(/ui/textBoxWide.webp) 120 190 135 720 fill /
+    calc(120 * 0.0775cqw) calc(190 * 0.0775cqw) calc(135 * 0.0775cqw) calc(720 * 0.0775cqw) stretch;
+}
+/* Chromium kadang menyisakan celah setipis rambut di antara potongan 9-slice; latar gelap jadi tembus
+   sebagai garis vertikal. Lapisan krem di belakang isi kotak menutup celah itu (tidak terlihat di luar frame). */
+.frame-box::before, .frame-box-wide::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  inset: 7.5cqw 4.5cqw 4.5cqw 4.5cqw; border-radius: 5cqw;
+  background: rgb(225 203 182);
+}
+.frame-opt, .frame-opt-chat {
+  --h: clamp(46px, 13.2cqw, 64px);
+  min-height: var(--h);
+  border: 0 solid transparent;
+  border-image-slice: 0 110 0 330 fill;
+  border-image-width: 0 calc(var(--h) * .6) 0 calc(var(--h) * 1.78);
+  border-image-repeat: stretch;
+}
+.frame-opt { border-image-source: url(/ui/textOption.webp); }
+.frame-opt-chat { border-image-source: url(/ui/textOptionIconChat.webp); }
+.frame-btn, .frame-btn-red {
+  --h: clamp(46px, 12cqw, 58px);
+  min-height: var(--h);
+  border: 0 solid transparent;
+  border-image-slice: 0 130 0 130 fill;
+  border-image-width: 0 calc(var(--h) * .89) 0 calc(var(--h) * .89);
+  border-image-repeat: stretch;
+}
+.frame-btn { border-image-source: url(/ui/btn.webp); }
+/* btnRed.webp 1000x170, tapi badan frame hanya x 12–987, y 14–155 (sisanya glow).
+   Skala disamakan ke tinggi badan (142px) dan glow digambar di luar kotak lewat outset,
+   supaya tinggi badan dan ujung lancipnya segaris dengan tombol krem. */
+.frame-btn-red {
+  border-image-source: url(/ui/btnRed.webp);
+  border-image-width: 0 calc(var(--h) * .915) 0 calc(var(--h) * .915);
+  border-image-outset: calc(var(--h) * .099) calc(var(--h) * .085);
+}
+
+/* ikon SVG diwarnai lewat mask supaya bisa mengikuti warna teks */
+.mask-icon { background-color: currentColor; mask: var(--icon) center / contain no-repeat; -webkit-mask: var(--icon) center / contain no-repeat; }
+
+/* ---------- Idle menu: napas, kedip, melirik ---------- */
+@keyframes breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.004, 1.014); } }
+@keyframes blink { 0%, 92%, 100% { opacity: 0; } 94%, 97% { opacity: 1; } }
+@keyframes glance { 0%, 86%, 100% { opacity: 0; } 88%, 96% { opacity: 1; } }
+@keyframes drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.2%); } }
+.idle-breathe { animation: breathe 4.2s ease-in-out infinite; transform-origin: 50% 100%; }
+.idle-blink { animation: blink 6.4s linear infinite; }
+.idle-glance { animation: glance 14s linear infinite; }
+.sprite-drift { animation: drift 5s ease-in-out infinite; }
+@keyframes hint { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.tap-hint { animation: hint 1.6s ease-in-out infinite; }
+@keyframes zoomslow { from { transform: scale(1); } to { transform: scale(1.12); } }
+.zoom-slow { animation: zoomslow 40s linear forwards; }
+
+.reduce-motion *, .reduce-motion *::before { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; transition: none !important; }
+}
+
+.text-shadow { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
+
+/* ---------- Galeri aset dan Catatan Nara ---------- */
+/* alas kotak-kotak halus: bagian transparan gambar tetap terbaca */
+.checker {
+  background-color: #efe2cc;
+  background-image: conic-gradient(#e6d5ba 25%, transparent 0 50%, #e6d5ba 0 75%, transparent 0);
+  background-size: 3cqw 3cqw;
+}
+/* kertas buku catatan: krem dengan garis tipis */
+.paper {
+  background-color: #F6EAD7;
+  background-image: repeating-linear-gradient(180deg, transparent 0 calc(5.4cqw - 1px), rgb(88 70 54 / .08) calc(5.4cqw - 1px) 5.4cqw);
+}
