@@ -2,12 +2,6 @@
 
 Visual novel edukasi (portrait 9:16) di Museum Ranggawarsita. React 19 + Vite + Tailwind v4 + Motion + TypeScript.
 
-```bash
-npm install
-npm run dev      # buka alamat yang muncul (http://localhost:5173)
-npm run build    # hasil di dist/, bisa diunggah ke hosting statis
-```
-
 ## Alur permainan
 
 1. Menu utama (Mulai, Lanjutkan, Pengaturan, Daftar Pustaka)
@@ -17,7 +11,7 @@ npm run build    # hasil di dist/, bisa diunggah ke hosting statis
 5. Tiap wayang (10x): foto etalase museum (Box) → memudar ke cutout wayang → dialog → pertanyaan → kuis
 6. Layar akhir
 
-## Pasang video (WAJIB dilakukan sendiri)
+## Pasang video
 
 Salin tiga file ke folder `public/videos/` dengan nama **persis** ini:
 
